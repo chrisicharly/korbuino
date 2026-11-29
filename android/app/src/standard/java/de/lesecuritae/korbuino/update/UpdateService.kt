@@ -19,7 +19,7 @@ import java.security.MessageDigest
 class UpdateService(
     private val context: Context,
     private val http: OkHttpClient = OkHttpClient(),
-    private val repository: String = "lesecuritae/Korbunio",
+    private val repository: String = "lesecuritae/Korbuino",
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 

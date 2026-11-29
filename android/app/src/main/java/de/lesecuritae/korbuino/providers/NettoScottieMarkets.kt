@@ -45,7 +45,7 @@ class NettoScottieMarkets(
 
     private fun read(url: String): String = http.newCall(Request.Builder().url(url)
         .header("Accept", "text/html,application/json")
-        .header("User-Agent", "Korbuino (+https://github.com/lesecuritae/Korbunio)").build()).execute().use { response ->
+        .header("User-Agent", "Korbuino (+https://github.com/lesecuritae/Korbuino)").build()).execute().use { response ->
         check(response.isSuccessful) { "Netto schwarz Marktsuche HTTP ${response.code}" }
         val source = response.body?.source() ?: error("Netto schwarz Marktsuche ohne Antwort")
         check(!source.request(4_000_001)) { "Netto schwarz Marktsuche überschreitet das Größenlimit" }

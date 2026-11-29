@@ -175,3 +175,22 @@ def test_malformed_official_store_rows_do_not_become_an_incomplete_absence_catal
         page = "<script>self.__next_f.push(" + json.dumps([1, packet]) + ")</script>"
         with pytest.raises(ToolError):
             NettoScottieMarketResolver.embedded_stores(page)
+
+
+def test_scottie_preserves_wrapped_variant_title():
+    from bs4 import BeautifulSoup
+
+    source = OfficialNettoScottieSource(FakeHttp())
+    card = BeautifulSoup("""
+        <div aria-label="product-0">
+          <h4>Kuchenmeister<br>Baumkuchen<br>Zartbitter oder<br>Vollmilch</h4>
+          <span>300 g</span><h3>2.<span>49</span></h3>
+        </div>
+    """, "html.parser").div
+
+    offer = source._card_offer(card, 0, date(2026, 11, 23), date(2026, 11, 28), {"city": "Leipzig"})
+    assert offer is not None
+    assert offer.name == "Kuchenmeister Baumkuchen Zartbitter oder Vollmilch"
+    assert offer.brand == ""
+    assert offer.retailer == "Netto schwarz"
+    assert offer.price == 2.49

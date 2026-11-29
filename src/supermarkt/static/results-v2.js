@@ -23,7 +23,7 @@ function query(reset=false){
   if(keywordEnabled)for(const keyword of keywords)params.append("keywords",keyword);
   fetch(`/api/results/${encodeURIComponent(searchId)}?${params}`,{cache:"no-store",signal:controller.signal})
     .then(async response=>{if(!response.ok)throw new Error((await response.json().catch(()=>({}))).detail||`HTTP ${response.status}`);return response.json()})
-    .then(data=>{if(seq!==requestSeq)return;render(data);page=data.page+1;done=!data.has_next;$("sentinel").textContent=done?"Alle passenden Angebote geladen.":"Weitere Angebote werden beim Scrollen geladen …"})
+    .then(data=>{if(seq!==requestSeq)return;render(data);page=data.page+1;done=!data.has_next;$("sentinel").textContent=data.filtered_offer_count===0?"Keine Angebote für diese Suche und Filter.":done?"Alle passenden Angebote geladen.":"Weitere Angebote werden beim Scrollen geladen …"})
     .catch(error=>{if(error.name!=="AbortError"){$("sentinel").textContent=error.message;done=true}})
     .finally(()=>{if(seq===requestSeq)loading=false});
 }

@@ -1,4 +1,4 @@
-# Legt die Desktop-Verknüpfung für Korbunio an.
+# Legt die Desktop-Verknüpfung für Korbuino an.
 param(
     [Parameter(Mandatory = $true)][string] $Root
 )
@@ -11,10 +11,10 @@ if (-not (Test-Path -LiteralPath $target)) {
 }
 
 $shell = New-Object -ComObject WScript.Shell
-$link = $shell.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Korbunio.lnk'))
+$link = $shell.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Korbuino.lnk'))
 $link.TargetPath = $target
 $link.WorkingDirectory = $Root
-$link.Description = 'Korbunio starten'
+$link.Description = 'Korbuino starten'
 
 $icon = Join-Path $Root 'windows\korbunio.ico'
 if (Test-Path -LiteralPath $icon) {

@@ -19,7 +19,7 @@
     <path d="m40 60 7 7 16-18" fill="none" stroke="#116149" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
-  <text x="212" y="150" fill="#14201b" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="72" font-weight="760" letter-spacing="-3">Korb<tspan fill="#116149">Klar</tspan></text>
+  <text x="212" y="150" fill="#14201b" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="72" font-weight="760" letter-spacing="-3">Korb<tspan fill="#116149">uino</tspan></text>
   <text x="84" y="235" fill="#263d33" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="30" font-weight="650">Supermarktangebote direkt vergleichen</text>
   <text x="84" y="276" fill="#64736b" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="20">Compare regional supermarket offers</text>
   <text x="84" y="338" fill="#405249" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18">Selbst gehostet · regionale Preise · keine LLM erforderlich</text>

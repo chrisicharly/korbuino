@@ -197,7 +197,7 @@ jobs:
           import urllib.request
           from pathlib import Path
 
-          repository = "lesecuritae/Korbunio"
+          repository = os.environ["GITHUB_REPOSITORY"]
           tag = os.environ["GITHUB_REF_NAME"]
           token = os.environ["GH_TOKEN"]
           version = tag.removeprefix("v")
@@ -312,7 +312,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: lesecuritae/Korbunio
+          GH_REPO: ${{ github.repository }}
         run: |
           close_issue() {
             issue="$1"

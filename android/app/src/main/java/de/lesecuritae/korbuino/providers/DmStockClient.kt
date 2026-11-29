@@ -100,7 +100,7 @@ internal class DmStockClient(
         val id = ++sequence
         val body = buildJsonObject { put("jsonrpc", "2.0"); put("method", method); put("params", params); if (!notification) put("id", id) }
         val request = Request.Builder().url(endpoint).header("Accept", "application/json, text/event-stream")
-            .header("User-Agent", "Korbuino-dm/1 (+https://github.com/lesecuritae/Korbunio)")
+            .header("User-Agent", "Korbuino-dm/1 (+https://github.com/lesecuritae/Korbuino)")
             .post(body.toString().toRequestBody("application/json".toMediaType()))
         session?.let { request.header("Mcp-Session-Id", it) }
         protocol?.let { request.header("MCP-Protocol-Version", it) }

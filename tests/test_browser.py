@@ -82,6 +82,9 @@ def test_results_page_uses_external_assets_and_data_attributes():
     assert response.status_code == 200
     assert 'src="/static/results-v2.js"' in response.text
     assert 'id="category"' in response.text
+    assert '<h1>Korb<span style="color:var(--accent)">uino</span></h1>' in response.text
+    assert '<label class="offerSearchLabel" for="q">Angebote durchsuchen</label>' in response.text
+    assert 'id="stats" role="status"' in response.text
     assert 'data-search-id="synthetic-link-test"' in response.text
     assert 'data-loyalty="lidl_plus,payback"' in response.text
     assert "günstigsten Preis innerhalb einer direkt vergleichbaren Produktgruppe" in response.text

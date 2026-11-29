@@ -39,8 +39,8 @@ Eine LLM ist deshalb heute **keine Voraussetzung**. Wer möchte, kann Korbuino w
 Vorausgesetzt werden **Docker Engine**, **Docker Compose v2**, Git und Internetzugriff für den Container.
 
 ```bash
-git clone https://github.com/lesecuritae/Korbunio.git
-cd Korbunio
+git clone https://github.com/lesecuritae/Korbuino.git
+cd Korbuino
 docker compose pull
 docker compose up -d --no-build
 ```

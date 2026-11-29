@@ -6,7 +6,7 @@ move, email or binary upload was performed.
 
 ## Sources and scope
 
-- GitHub issue: https://github.com/lesecuritae/Korbunio/issues/58 (public API read 2026-10-15).
+- GitHub issue: https://github.com/lesecuritae/Korbuino/issues/58 (public API read 2026-10-15).
 - F-Droid MR: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/51680.
 - Existing submitted source: `c0cbcc4`, version 0.1.59. Pipeline 2925446190 / job 17022680666 belong to that earlier submission. They do **not** validate the changes prepared here.
 - Current F-Droid category names are defined by the official `config/categories.yml`: https://gitlab.com/fdroid/fdroiddata/-/blob/master/config/categories.yml. Both `Shopping List` and `Market & Price` are valid exact names. The existing recipe keeps `Shopping List`; adding another category is optional.
@@ -46,7 +46,7 @@ Reviewable recipe template (placeholders deliberately make this unsuitable for s
 
 Thank you for reviewing Korbuino. The English description now states explicitly: “The app interface is currently German only.” It also discloses that offer notifications are optional, require a topic chosen by the user on a public or self-hosted ntfy server, and do not require a central Korbuino account.
 
-The follow-up application changes will be linked at [application commit](https://github.com/lesecuritae/Korbunio/commit/8b5f224df2830dccde83484b80a82221211803e6) after integration. The F-Droid recipe will pin that new immutable source revision in a separate patch. The previous 0.1.59 tag and its historical artifacts remain untouched. The standard and F-Droid product flavors retain their existing separation; no proprietary notification dependency has been introduced by the application changes.
+The follow-up application changes will be linked at [application commit](https://github.com/lesecuritae/Korbuino/commit/8b5f224df2830dccde83484b80a82221211803e6) after integration. The F-Droid recipe will pin that new immutable source revision in a separate patch. The previous 0.1.59 tag and its historical artifacts remain untouched. The standard and F-Droid product flavors retain their existing separation; no proprietary notification dependency has been introduced by the application changes.
 
 The earlier successful pipeline 2925446190 (job 17022680666) tested source c0cbcc4 / 0.1.59. Verification of this follow-up is listed separately below. This future-version reply remains a draft; the separate current-build metadata reply is linked below.
 
@@ -92,7 +92,7 @@ no MANAGE_EXTERNAL_STORAGE or POST_NOTIFICATIONS was introduced.
 A software AOSP emulator result is not a physical-device or PCAPdroid result.
 
 
-Exact language disclosure: [English description at the pinned source](https://github.com/lesecuritae/Korbunio/blob/8b5f224df2830dccde83484b80a82221211803e6/fastlane/metadata/android/en-US/full_description.txt).
+Exact language disclosure: [English description at the pinned source](https://github.com/lesecuritae/Korbuino/blob/8b5f224df2830dccde83484b80a82221211803e6/fastlane/metadata/android/en-US/full_description.txt).
 The prepared recipe patch pins `8b5f224df2830dccde83484b80a82221211803e6` as its application review target. If a
 future authorized release uses another immutable source commit, update the new
 recipe entry and produce its matching new reference APK; never move an existing

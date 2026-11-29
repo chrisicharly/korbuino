@@ -181,7 +181,7 @@ internal fun NtfySettingsContent(settings: NtfySettings, onSave: (NtfySettings) 
     Card(Modifier.fillMaxWidth().testTag("ntfy_settings")) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Favoritenmeldungen mit ntfy", style = MaterialTheme.typography.titleMedium)
-            Text("Optional: Korbunio sendet passende Angebote direkt an dein ntfy-Thema. Zum Empfangen benötigst du einen externen ntfy-Client, der dieses Thema abonniert. Ein eigener Korbunio-Server ist dafür nicht nötig.")
+            Text("Optional: Korbuino sendet passende Angebote direkt an dein ntfy-Thema. Zum Empfangen benötigst du einen externen ntfy-Client, der dieses Thema abonniert. Ein eigener Korbunio-Server ist dafür nicht nötig.")
             FavoriteCheck("ntfy aktivieren", enabled, { enabled = it; error = null }, "ntfy_enabled")
             OutlinedTextField(url, { url = it; error = null }, label = { Text("ntfy-Themen-URL (HTTPS)") },
                 placeholder = { Text("https://ntfy.example/mein-thema") }, singleLine = true,

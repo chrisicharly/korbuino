@@ -22,7 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .http import trusted_ssl_context
 from .models import ToolError
 
-USER_AGENT = "Korbuino-Availability/1 (+https://github.com/lesecuritae/Korbunio)"
+USER_AGENT = "Korbuino-Availability/1 (+https://github.com/lesecuritae/Korbuino)"
 ENDPOINT = "https://api-ocm-de-prod.rossmann.net/storefinder/.rest/rsmnapp/stores"
 DISCLAIMER = "Gemeldeter Buchbestand, keine Reservierung oder Garantie für Regalware. 5+ bedeutet mindestens fünf."
 Dan = Annotated[str, Field(pattern=r"^[0-9]{6,7}$")]

@@ -29,7 +29,7 @@ ARG PYTHON_BASE
 ARG APP_VERSION=0.1.86
 ARG VCS_REF=unknown
 COPY --from=runtime-rootfs / /
-LABEL org.opencontainers.image.source="https://github.com/lesecuritae/Korbunio" \
+LABEL org.opencontainers.image.source="https://github.com/lesecuritae/Korbuino" \
       org.opencontainers.image.title="Korbuino" \
       org.opencontainers.image.description="Self-hosted comparison of regional supermarket offers" \
       org.opencontainers.image.version="${APP_VERSION}" \

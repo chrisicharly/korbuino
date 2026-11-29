@@ -32,3 +32,5 @@ body{background:linear-gradient(var(--overlay),var(--overlay)),url('/static/korb
 .groupHeader::before{content:"▾";transition:transform .15s}
 .groupHeader[aria-expanded="false"]::before{transform:rotate(-90deg)}
 .groupBody[hidden]{display:none}
+
+.offerSearchLabel{display:block;margin:0 0 6px;font-weight:650}
