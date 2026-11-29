@@ -7,16 +7,16 @@ Categories:
   - Shopping List
 License: BSD-3-Clause
 AuthorName: lesecuritae
-SourceCode: https://github.com/lesecuritae/Korbunio
-IssueTracker: https://github.com/lesecuritae/Korbunio/issues
-Changelog: https://github.com/lesecuritae/Korbunio/blob/HEAD/RELEASE_NOTES.md
+SourceCode: https://github.com/lesecuritae/Korbuino
+IssueTracker: https://github.com/lesecuritae/Korbuino/issues
+Changelog: https://github.com/lesecuritae/Korbuino/blob/HEAD/RELEASE_NOTES.md
 
 AutoName: Korbuino
 
 RepoType: git
-Repo: https://github.com/lesecuritae/Korbunio.git
+Repo: https://github.com/lesecuritae/Korbuino.git
 Binaries:
-  https://github.com/lesecuritae/Korbunio/releases/download/fdroid-v%v/korbuino-fdroid-%v.apk
+  https://github.com/lesecuritae/Korbuino/releases/download/fdroid-v%v/korbuino-fdroid-%v.apk
 
 Builds:
   - versionName: 0.1.59

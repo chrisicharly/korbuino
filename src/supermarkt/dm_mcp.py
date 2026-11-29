@@ -25,7 +25,7 @@ class DmMcp:
         self.clock, self.sleep = clock, sleep
         self.lock = threading.Lock()
         self.headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
-                        "User-Agent": "Korbuino-dm/1 (+https://github.com/lesecuritae/Korbunio)"}
+                        "User-Agent": "Korbuino-dm/1 (+https://github.com/lesecuritae/Korbuino)"}
         self.initialized = False
         self.sequence = 0
         self.next_request = 0.0

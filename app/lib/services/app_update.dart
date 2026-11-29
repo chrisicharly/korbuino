@@ -11,7 +11,7 @@ import 'package:path_provider/path_provider.dart';
 
 /// Where the app is published. The releases of this repository carry one
 /// signed APK per ABI, and GitHub records a SHA-256 digest for each asset.
-const String kUpdateRepository = 'lesecuritae/Korbunio';
+const String kUpdateRepository = 'lesecuritae/Korbuino';
 
 enum AppUpdateStatus { available, current, error }
 

@@ -104,7 +104,7 @@ internal class RossmannStockClient(
     }
 
     companion object {
-        const val USER_AGENT = "Korbuino-Availability/1 (+https://github.com/lesecuritae/Korbunio)"
+        const val USER_AGENT = "Korbuino-Availability/1 (+https://github.com/lesecuritae/Korbuino)"
         val shared: RossmannStockClient by lazy {
             RossmannStockClient(OkHttpClient.Builder().followRedirects(false).followSslRedirects(false)
                 .connectTimeout(8, TimeUnit.SECONDS).readTimeout(8, TimeUnit.SECONDS)

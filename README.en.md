@@ -39,8 +39,8 @@ An LLM is therefore optional and is not a runtime requirement. The original idea
 You need Docker Engine, Docker Compose v2, Git, and internet access from the container.
 
 ```bash
-git clone https://github.com/lesecuritae/Korbunio.git
-cd Korbunio
+git clone https://github.com/lesecuritae/Korbuino.git
+cd Korbuino
 docker compose pull
 docker compose up -d --no-build
 ```

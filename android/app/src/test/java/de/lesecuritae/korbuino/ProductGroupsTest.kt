@@ -18,6 +18,12 @@ class ProductGroupsTest {
         Triple("Wurst & Fleisch", "Schinken", "Fleisch & Wurst"),
         Triple("Non-Food", "Grillanzünder", "Haushalt & Reinigung"),
         Triple("Haustier", "Katzenfutter Huhn", "Tierbedarf"),
+        Triple("Fisch", "ZooRoyal Pastete reich Seelachs", "Tierbedarf"),
+        Triple("Molkereiprodukte", "ZooRoyal Junior Pastete", "Tierbedarf"),
+        Triple("Prospektseite 4", "Monster Energy", "Getränke"),
+        Triple("markt-topangebote", "Monster Energy Drink", "Getränke"),
+        Triple("Prospektseite 11", "Thüringer Land Frischmilch", "Molkereiprodukte & Eier"),
+        Triple("Drogerie, Tiernahrung", "VISS Scheuermilch", "Haushalt & Reinigung"),
         Triple("Süßwaren", "Schokolade Vollmilch", "Snacks"),
         Triple("Kühlregal", "Lachs geräuchert", "Fisch & Meeresfrüchte"),
         Triple("Drogerie", "Shampoo", "Drogerie & Körperpflege"),
@@ -58,7 +64,7 @@ class ProductGroupsTest {
     @Test fun `only real ice cream lands in the ice cream group`() {
         // Früher traf \w*eis auch Reis, Preis und Hinweis und sortierte Fleisch und Getränke zu den Desserts (Issue #46).
         assertEquals("Vorräte & Grundnahrungsmittel", ProductGroups.of(null, "Bonrisi Express-Reis"))
-        assertEquals(ProductGroups.OTHER, ProductGroups.of(null, "Hell Energy Drink Einzelpreis"))
+        assertEquals("Getränke", ProductGroups.of(null, "Hell Energy Drink Einzelpreis"))
         assertEquals(ProductGroups.OTHER, ProductGroups.of(null, "Eistee Pfirsich"))
         assertEquals("Tiefkühl / Eis & Dessert", ProductGroups.of(null, "Langnese Vanilleeis"))
         assertEquals("Tiefkühl / Eis & Dessert", ProductGroups.of(null, "Magnum Eis am Stiel"))

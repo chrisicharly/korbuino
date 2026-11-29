@@ -118,3 +118,17 @@ def test_specific_products_keep_their_real_category(source, name, expected):
 ])
 def test_fish_species_and_books(source, name, expected):
     assert category_decision(source, name=name).category == expected
+
+
+@pytest.mark.parametrize(("source", "name", "description", "expected"), [
+    ("Hundefutter", "ZooRoyal Pastete reich Seelachs", "", "Tierbedarf"),
+    ("Weitere Angebote", "ZooRoyal Junior Pastete", "Reich an Kalb, mit Milch", "Tierbedarf"),
+    ("markt-topangebote", "Monster Energy Drink", "", "Getränke"),
+    ("Prospektseite 4", "Monster Energy", "", "Getränke"),
+    ("Prospektseite 11", "Thüringer Land Frischmilch", "", "Molkereiprodukte & Eier"),
+    ("Wochen-Angebote", "MILSANI Kondensmilch XXL", "", "Molkereiprodukte & Eier"),
+    ("Drogerie, Tiernahrung", "VISS Scheuermilch", "", "Haushalt & Reinigung"),
+    ("Weihnachtsfreude", "DICKIE Rally-Monster-Auto", "", "Weitere Angebote"),
+])
+def test_category_for_observed_catalogue_products(source, name, description, expected):
+    assert normalize_category(source, name=name, description=description) == expected

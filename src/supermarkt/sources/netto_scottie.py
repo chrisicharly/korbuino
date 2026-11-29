@@ -273,8 +273,12 @@ class OfficialNettoScottieSource:
         title_lines = [clean_text(item) for item in title.get_text("\n", strip=True).splitlines() if clean_text(item)]
         if not title_lines:
             return None
-        name = title_lines[-1]
-        brand = " ".join(title_lines[:-1])
+        if any(re.search(r"\boder$", line, flags=re.I) for line in title_lines[:-1]):
+            name = " ".join(title_lines)
+            brand = ""
+        else:
+            name = title_lines[-1]
+            brand = " ".join(title_lines[:-1])
         description_node = card.select_one("p:not([class*='bg-primary'])")
         description = clean_text(description_node.get_text(" ", strip=True) if description_node else "")
         card_text = clean_text(card.get_text(" ", strip=True))

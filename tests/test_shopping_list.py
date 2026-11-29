@@ -179,9 +179,14 @@ def test_multibuy_pack_quantities_preserve_unknown_remainders_and_export():
 def test_bundle_text_import_does_not_turn_bundle_into_single_price():
     result=js("""(()=>{
       const x=m.canonicalItem({name:'Salamistangen',quantity:4,retailer:'Kaufland',multi_buy_quantity:4,multi_buy_total_cents:400});
-      const restored=m.parseText(m.exportText([x])).valid[0];
-      return {item:restored,quote:m.quantityPrice(restored)};
+      const exported=m.exportText([x]);
+      const restored=m.parseText(exported).valid[0];
+      const legacy=m.parseText(exported.replace('Korbuino Einkaufsliste','Korbunio Einkaufsliste')).valid[0];
+      return {item:restored,legacy,quote:m.quantityPrice(restored)};
     })()""")
+    assert {k: v for k, v in result['legacy'].items() if k not in {'local_item_id', 'added_at'}} == {
+        k: v for k, v in result['item'].items() if k not in {'local_item_id', 'added_at'}
+    }
     assert result['item']['price_cents'] is None
     assert result['item']['multi_buy_quantity']==4
     assert result['quote']['total_cents']==400

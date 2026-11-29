@@ -106,7 +106,7 @@ class KaufdaRetailerProvider(
 
     private fun read(url: String, maximum: Long = 3_000_000): String = http.newCall(
         Request.Builder().url(url).header("Accept", "text/html,application/json")
-            .header("User-Agent", "Korbuino (+https://github.com/lesecuritae/Korbunio)").build(),
+            .header("User-Agent", "Korbuino (+https://github.com/lesecuritae/Korbuino)").build(),
     ).execute().use { response ->
         check(response.isSuccessful) { "KaufDA HTTP ${response.code}" }
         val source = response.body?.source() ?: error("KaufDA Antwort fehlt")

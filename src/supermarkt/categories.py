@@ -26,21 +26,21 @@ _PRODUCT_RULES = (
     # Winter-/Autozubehör erwähnt in Name/Beschreibung meist „Eis“/„Schnee“ und würde sonst von der
     # Speiseeis-Regel unten erfasst (Issue #91: Eiskratzer, Sprühenteiser).
     ("Wohnen, Freizeit & Non-Food", r"\b(?:eiskratzer|scheibenenteiser|sprühenteiser|spruehenteiser|enteiser\w*|frostschutz\w*|scheibenfrostschutz)\b"),
-    ("Tierbedarf", r"\b(?:katzen\w*|hunde\w*|\w*futter|tiernahrung)\b"),
+    ("Tierbedarf", r"\b(?:katzen\w*|hunde\w*|\w*futter|tiernahrung|zooroyal|whiskas|sheba)\b"),
     # „eis“ nur als Speiseeis: Das frühere `\w*eis` traf auch Reis, Preis, Hinweis (Netto schreibt „HINWEIS: MIT NETTO PLUS APP …“
 # in fast jede Beschreibung) und sortierte Fleisch, Gemüse und Getränke in diese Gruppe (Issue #46).
     # Das blanke `eis` bleibt noetig fuer Namen wie „Eis am Stiel“; Winter-/Autoartikel wie Eiskratzer
     # oder Enteiser werden stattdessen durch die eigene Regel oben VOR dieser hier abgefangen (Issue #91).
     ("Tiefkühl / Eis & Dessert", r"\b(?:ice cream|eiscreme|eisbecher|eiskonfekt|eistorte|eiskugel|eiswaffel|speiseeis|stieleis|wassereis|softeis|milcheis|sahneeis|cremeeis|fruchteis|joghurteis|vanilleeis|schokoladeneis|erdbeereis|gelato|calippo|pirulo|dessert|mousse|eis)\b"),
-    ("Haushalt & Reinigung", r"\b(?:bodenkehrer|kehrmaschine|besen|wischmopp|staubsauger|wc reiniger|\w*reiniger|grillanzuender|grillanzünder)\b"),
+    ("Haushalt & Reinigung", r"\b(?:bodenkehrer|kehrmaschine|besen|wischmopp|staubsauger|wc reiniger|\w*reiniger|scheuermilch|grillanzuender|grillanzünder)\b"),
     ("Tierbedarf", r"\b(?:katzenfutter|hundefutter|katzenstreu|tierzubehoer|tierzubehör|tierfutter)\b"),
     ("Snacks", r"\b(?:pom bär|pom baer|chips|flips|knabber\w*|snacks?|smarties|chocolate|schokolade)\b"),
     ("Backwaren", r"\b(?:brot|\w*broetchen|\w*brötchen|kuchen|croissant|breze\w*|pain au chocolat|gebaeck|gebäck)\b"),
-    ("Getränke", r"\b(?:cola|limonade|wasser|\w*saft|bier|wein|spirituose|kaffee|tee)\b"),
+    ("Getränke", r"\b(?:cola|limonade|wasser|\w*saft|bier|wein|spirituose|kaffee|tee|energy ?drinks?|monster energy)\b"),
     ("Obst & Gemüse", r"\b(?:obst|gemuese|gemüse|salat|rucola|kartoffel\w*|tomat\w*|apfel|banane\w*)\b"),
     ("Fleisch & Wurst", r"\b(?:fleisch|wurst|schinken|salami|gefluegel|geflügel|hackfleisch)\b"),
     ("Fisch & Meeresfrüchte", r"\b(?:fisch|lachs|thunfisch|meeresfr\w*|garnele\w*|\w*barsch\w*|zander\w*|makrele\w*|forelle\w*|hering\w*|dorsch\w*|seelachs\w*|scholle\w*)\b"),
-    ("Molkereiprodukte & Eier", r"\b(?:milch|kaese|käse|joghurt|quark|butter|eier?)\b"),
+    ("Molkereiprodukte & Eier", r"\b(?:milch|frischmilch|kondensmilch|buttermilch|kaese|käse|joghurt|quark|butter|eier?)\b"),
     ("Konserven & Fertiggerichte", r"\b(?:konserve|fertiggericht|instant|suppe)\b"),
     ("Frühstück & Brotaufstriche", r"\b(?:marmelade|honig|muesli|müsli|cerealien|brotaufstrich)\b"),
     ("Drogerie & Körperpflege", r"\b(?:koerperpflege|körperpflege|hygiene|kosmetik|shampoo)\b"),

@@ -59,7 +59,7 @@ another store. Synthetic arithmetic tests are explicitly identified as such.
 
 All **16 instrumentation tests passed**, with **zero failures, errors or skipped
 tests**, on a Google-free AOSP Android9/API28 emulator with hardware acceleration
-in [CI run38815767838](https://github.com/lesecuritae/Korbunio/actions/runs/38815767838/job/116699915666).
+in [CI run38815767838](https://github.com/lesecuritae/Korbuino/actions/runs/38815767838/job/116699915666).
 Application branch at this gate: `e4237959b765b8534f4e5369e2cc0b56e2b6b029`.
 The published job artifact includes the actual JUnit XML, not just APK compilation.
 
