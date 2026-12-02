@@ -55,6 +55,16 @@ def _today() -> str:
     return datetime.now(timezone.utc).astimezone().date().isoformat()
 
 
+def display_name(brand: str, base: str) -> str:
+    """Anzeigename aus Marke und Produkt, so wie er im Preisverlauf gespeichert wird."""
+    return " ".join((base.strip() if not brand.strip() or brand.strip().casefold() in base.strip().casefold() else f"{brand.strip()} {base.strip()}").split())
+
+
+def lookup_key(brand: str, base: str, match_key: str = "", offer_id: str = "") -> str:
+    """Derselbe Artikel-Schlüssel wie beim Mitschreiben des Preisverlaufs."""
+    return str(match_key or offer_id or display_name(brand, base))
+
+
 def record(postal_code: str, snapshot: dict[str, Any]) -> None:
     """Preise des frisch geladenen Vergleichs festhalten; darf den Abruf nie stören."""
     global _pruned_on
@@ -63,11 +73,11 @@ def record(postal_code: str, snapshot: dict[str, Any]) -> None:
         for item in snapshot.get("offers", []):
             if not isinstance(item, dict) or item.get("price") is None:
                 continue
-            brand, base = str(item.get("brand", "")).strip(), str(item.get("name", "")).strip()
-            name = " ".join((base if not brand or brand.casefold() in base.casefold() else f"{brand} {base}").split())
+            brand, base = str(item.get("brand", "")), str(item.get("name", ""))
+            name = display_name(brand, base)
             if not name:
                 continue
-            key = str(item.get("match_key") or item.get("offer_id") or name)
+            key = lookup_key(brand, base, str(item.get("match_key", "")), str(item.get("offer_id", "")))
             rows.append((postal_code, str(item.get("retailer", "")), key, name, round(float(item["price"]) * 100)))
         day = _today()
         with _LOCK, _connect() as db:
@@ -112,6 +122,31 @@ def price_history(query: str, postal_code: str, days: int = 180) -> list[dict[st
         })
     result.sort(key=lambda row: (-row["days_seen"], row["retailer"], row["product"]))
     return result[:20]
+
+
+def price_references(postal_code: str, keys: list[tuple[str, str]]) -> dict[tuple[str, str], dict[str, Any]]:
+    """Beobachtete Preisstatistik für konkrete (Händler, Artikel)-Paare einer Postleitzahl.
+
+    Anders als price_history vergleicht sie exakte Schlüssel statt Suchwörter und liefert
+    je Paar den tiefsten gesehenen Preis, wie viele Tage er gesehen wurde und seit wann.
+    """
+    unique = sorted(set(keys))
+    if not unique:
+        return {}
+    values = ",".join("(?,?)" for _ in unique)
+    parameters: list[Any] = [postal_code]
+    for retailer, key in unique:
+        parameters.extend((retailer, key))
+    with _LOCK, _connect() as db:
+        rows = db.execute(
+            f"SELECT retailer, key, MIN(price_cents), COUNT(*), MIN(day) FROM prices "
+            f"WHERE plz = ? AND (retailer, key) IN (VALUES {values}) GROUP BY retailer, key",
+            parameters,
+        ).fetchall()
+    return {
+        (row[0], row[1]): {"lowest_cents": row[2], "days_seen": row[3], "first_seen": row[4]}
+        for row in rows
+    }
 
 
 def retailer_status() -> list[dict[str, Any]]:

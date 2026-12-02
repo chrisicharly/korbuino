@@ -40,7 +40,7 @@ from .loyalty import available_programs, normalize_program_ids
 from .offer_week import next_change_timestamp
 from .models import AGGREGATOR_RETAILERS, RETAILER_SPECS, Offer, RetailerContext, ToolError, offer_from_dict, offer_to_dict
 from .image_match import match_article
-from .presentation import offer_for_response, offer_sort_key, resolve_retailer_name
+from .presentation import format_euro, offer_for_response, offer_sort_key, resolve_retailer_name
 from .region import AldiRegionResolver
 from .models import NoLocalMarketOffers
 
@@ -991,12 +991,51 @@ class SupermarketEngine:
                 *snapshot.get("request_errors", []),
                 *snapshot.get("store_warnings", []),
             ]))[:12],
-            "offers": self._with_substitute_images([offer_for_response(offer, include_image_urls=include_image_urls) for offer in selected], selected, offers, include_image_urls),
+            "offers": self._with_substitute_images(
+                self._with_price_history(snapshot.get("postal_code", ""), selected, [offer_for_response(offer, include_image_urls=include_image_urls) for offer in selected]),
+                selected, offers, include_image_urls,
+            ),
         }
         if include_stock:
             from .inline_stock import enrich
             result["offers"] = enrich(result["offers"], snapshot["postal_code"])
         return result
+
+    @staticmethod
+    def _with_price_history(postal_code: str, selected: list[Offer], rendered: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Den lokal gespeicherten Preisverlauf als Vergleichshinweis an jedes Angebot heften.
+
+        Der Server schreibt bei jedem frischen Laden den niedrigsten gesehenen Preis je
+        Tag, Postleitzahl, Händler und Artikel (history.record). Der Hinweis zeigt, ob der
+        aktuelle Angebotspreis diesem beobachteten Tiefstand entspricht oder darüber liegt.
+        """
+        try:
+            references = history.price_references(postal_code, [
+                (offer.retailer, history.lookup_key(offer.brand, offer.name, offer.match_key, offer.offer_id))
+                for offer in selected
+            ])
+        except Exception:  # noqa: BLE001 - der Hinweis ist nur eine Zugabe und darf nie brechen
+            return rendered
+        for offer, item in zip(selected, rendered, strict=False):
+            if offer.price is None:
+                continue
+            reference = references.get((offer.retailer, history.lookup_key(offer.brand, offer.name, offer.match_key, offer.offer_id)))
+            if not reference or not reference.get("days_seen"):
+                continue
+            lowest = reference["lowest_cents"] / 100
+            is_lowest = offer.price <= lowest + 0.004
+            item["price_history_lowest"] = lowest
+            item["price_history_days_seen"] = reference["days_seen"]
+            item["price_history_is_lowest"] = is_lowest
+            if is_lowest:
+                item["price_history_note"] = (
+                    f"Bisher tiefster beobachteter Preis · an {reference['days_seen']} Tag(en) seit {reference['first_seen']} gesehen"
+                )
+            else:
+                item["price_history_note"] = (
+                    f"Niedrigster beobachteter Preis: {format_euro(lowest)} · an {reference['days_seen']} Tag(en) seit {reference['first_seen']}"
+                )
+        return rendered
 
     @staticmethod
     def _with_substitute_images(rendered: list[dict[str, Any]], selected: list[Offer], pool: list[Offer], enabled: bool) -> list[dict[str, Any]]:

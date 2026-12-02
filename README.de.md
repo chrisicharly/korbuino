@@ -174,6 +174,7 @@ Die Ergebnisansicht bietet unter anderem:
 - Produktbilder über einen lokalen Bildproxy
 - getrennte Anzeige von Packungsgröße und Grundpreis
 - normale Preise und Preise mit ausgewählten Bonusprogrammen
+- Preisvergleich mit der gespeicherten Preisbeobachtung: „bisher tiefster Preis“ oder der niedrigste beobachtete Preis mit Beobachtungszeitraum (je Händler und Artikel, lokal auf dem Server)
 - Mehrfachauswahl der Bonusprogramme
 - Hinweise zu ausgefallenen oder unvollständigen Quellen
 - automatisches Nachladen beim Scrollen

@@ -147,6 +147,7 @@ The interface includes:
 - an all-results view including more expensive duplicates
 - product images through the local image proxy
 - loyalty prices and specifically quantified euro benefits
+- comparison against locally recorded price observations: "lowest observed price so far" or the lowest observed price with the observation period (per retailer and article, stored on the server)
 - selection of multiple loyalty programs
 - warnings for failed or incomplete sources
 - automatic loading of additional results while scrolling
